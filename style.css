@@ -1,0 +1,135 @@
+/* Configurações básicas de fonte e cor de fundo do site */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(264deg,rgba(102, 155, 42, 1) 27%, rgba(235, 216, 9, 0.66) 50%);    margin: 0;
+    padding: 0;
+}
+
+/* Topo do site */
+header {
+    background-color: #e74c3c; /* Vermelho */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Botão de repetir pedido (Destaque em Laranja) */
+#btn-repetir-container {
+    margin-top: 15px;
+    display: none; /* Começa escondido, o JS decide quando mostrar */
+}
+
+.btn-repetir {
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Caixa central que segura o conteúdo e limita a largura na tela */
+.conteudo {
+    max-width: 600px;
+    margin: 20px auto; /* Centraliza a caixa na tela */
+    padding: 0 15px;
+}
+
+/* Estilo padrão para os blocos brancos (Cardápio, Carrinho, Formulário) */
+.secao {
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.secao h2 {
+    color: #e74c3c;
+    border-bottom: 2px solid #e74c3c;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* Cards das pizzas dentro do cardápio */
+.pizza-card {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.pizza-card h3 {
+    margin: 0 0 5px 0;
+}
+
+.pizza-card p {
+    color: #666;
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.preco {
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Estilo para as linhas de produtos dentro do carrinho */
+.item-carrinho {
+    border-bottom: 1px dashed #ccc;
+    padding: 10px 0;
+}
+
+/* Espaçamento dos valores e alertas do carrinho */
+.totais {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+#promo-alert {
+    color: #2ecc71; /* Verde para sucesso */
+    font-weight: bold;
+    display: none; /* O JS ativa quando passa de R$ 80 */
+}
+
+.carrinho-vazio {
+    color: #999;
+}
+
+/* Organização das caixas do formulário */
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.campo input, .campo select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que o input não passe do limite da tela */
+}
+
+/* Todos os botões do site */
+button {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Botão específico de finalizar pedido */
+.btn-enviar {
+    background-color: #2ecc71; /* Verde */
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}

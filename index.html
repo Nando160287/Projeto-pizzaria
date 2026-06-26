@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Express</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Pizzaria Express</h1>
+        <p>Faça seu pedido de forma rápida e simples</p>
+        
+        <div class="btn-repetir-container">
+            <button class="btn-repetir" onclick="carregarUltimoPedido()">🍕 Pedir Novamente o Último Pedido</button>
+        </div>
+    </header>
+
+    <div class="conteudo">
+        
+        <section class="secao">
+            <h2>Nossas Pizzas</h2>
+            
+            <div class="pizza-card">
+                <h3>Calabresa</h3>
+                <img src="./assets/Pizza de calabresa.jpg" alt="pizza-calabresa">
+                <p>Molho de tomate, muçarela, calabresa fatiada e cebola.</p>
+                <div class="preco">R$ 42,00</div>
+                <button onclick="adicionarAoCarrinho('Calabresa', 42.00)">+ Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="pizza-card">
+                <h3>Frango com Catupiry</h3>
+                <img src="./assets/Frango com Catupiry.jpg" alt="pizza-frango-com-catupiry">
+                <p>Molho de tomate, muçarela, frango desfiado e catupiry.</p>
+                <div class="preco">R$ 46,00</div>
+                <button onclick="adicionarAoCarrinho('Frango com Catupiry', 46.00)">+ Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="pizza-card">
+                <h3>Quatro Queijos</h3>
+                <img src="./assets/pizza quatro queijo.jpg" alt="pizza-quatro-queijo">
+                <p>Muçarela, catupiry, provolone e gorgonzola.</p>
+                <div class="preco">R$ 48,00</div>
+                <button onclick="adicionarAoCarrinho('Quatro Queijos', 48.00)">+ Adicionar ao Carrinho</button>
+            </div>
+        </section>
+
+        <section class="secao">
+            <h2>Seu Carrinho</h2>
+            
+            <div id="cart-items">
+                <p class="carrinho-vazio">Seu carrinho está vazio...</p>
+            </div>
+            
+            <div class="totais">
+                <p id="subtotal-div">Subtotal: R$ 0,00</p>
+                <p id="promo-alert">🎉 Desconto de 10% Aplicado! (Compras acima de R$ 80)</p>
+                <p id="total-div"><strong>Total: R$ 0,00</strong></p>
+            </div>
+        </section>
+
+        <section class="secao">
+            <h2>Dados para Entrega</h2>
+            <form id="checkout-form" onsubmit="enviarPedido(event)">
+                
+                <div class="campo">
+                    <label for="nome">Seu Nome:</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="campo">
+                    <label for="endereco">Endereço de Entrega:</label>
+                    <input type="text" id="endereco" required placeholder="Rua, Número, Bairro, Referência">
+                </div>
+
+                <div class="campo">
+                    <label for="pagamento">Forma de Pagamento:</label>
+                    <select id="pagamento" required>
+                        <option value="Cartão de Crédito (na entrega)">Cartão de Crédito (na entrega)</option>
+                        <option value="Cartão de Debito (na entrega)">Cartão de Debito (na entrega)</option>
+                        <option value="Pix">Pix (enviar comprovante)</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-enviar">🚀 Enviar Pedido</button>
+            </form>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
