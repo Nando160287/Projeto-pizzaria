@@ -1,8 +1,15 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
 /* Configurações básicas de fonte e cor de fundo do site */
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(264deg,rgba(102, 155, 42, 1) 27%, rgba(235, 216, 9, 0.66) 50%);    margin: 0;
-    padding: 0;
+    background: linear-gradient(264deg,rgba(102, 155, 42, 1) 27%, rgba(235, 216, 9, 0.66) 50%);
 }
 
 /* Topo do site */
@@ -16,7 +23,7 @@ header {
 /* Botão de repetir pedido (Destaque em Laranja) */
 #btn-repetir-container {
     margin-top: 15px;
-    display: none; /* Começa escondido, o JS decide quando mostrar */
+    display: none;
 }
 
 .btn-repetir {
@@ -32,7 +39,7 @@ header {
 /* Caixa central que segura o conteúdo e limita a largura na tela */
 .conteudo {
     max-width: 600px;
-    margin: 20px auto; /* Centraliza a caixa na tela */
+    margin: 20px auto;
     padding: 0 15px;
 }
 
@@ -80,6 +87,14 @@ header {
     padding: 10px 0;
 }
 
+/* Botão de remover individual do carrinho */
+.btn-remover {
+    background-color: #7f8c8d; /* Cinza */
+    font-size: 11px;
+    padding: 3px 8px;
+    margin-left: 10px;
+}
+
 /* Espaçamento dos valores e alertas do carrinho */
 .totais {
     margin-top: 15px;
@@ -87,9 +102,9 @@ header {
 }
 
 #promo-alert {
-    color: #2ecc71; /* Verde para sucesso */
+    color: #2ecc71;
     font-weight: bold;
-    display: none; /* O JS ativa quando passa de R$ 80 */
+    display: none;
 }
 
 .carrinho-vazio {
@@ -112,7 +127,7 @@ header {
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Garante que o input não passe do limite da tela */
+    box-sizing: border-box;
 }
 
 /* Todos os botões do site */
@@ -127,9 +142,18 @@ button {
 
 /* Botão específico de finalizar pedido */
 .btn-enviar {
-    background-color: #2ecc71; /* Verde */
+    background-color: #2ecc71;
     width: 100%;
     padding: 12px;
     font-size: 16px;
     font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Botão de limpar o formulário */
+.btn-limpar {
+    background-color: #95a5a6;
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
 }

@@ -12,7 +12,7 @@
         <h1>Pizzaria Express</h1>
         <p>Faça seu pedido de forma rápida e simples</p>
         
-        <div class="btn-repetir-container">
+        <div id="btn-repetir-container">
             <button class="btn-repetir" onclick="carregarUltimoPedido()">🍕 Pedir Novamente o Último Pedido</button>
         </div>
     </header>
@@ -24,7 +24,7 @@
             
             <div class="pizza-card">
                 <h3>Calabresa</h3>
-                <img src="./assets/Pizza de calabresa.jpg" alt="pizza-calabresa">
+                <img src="./assets/Pizza de calabresa.jpg" alt="pissa-calabresa">
                 <p>Molho de tomate, muçarela, calabresa fatiada e cebola.</p>
                 <div class="preco">R$ 42,00</div>
                 <button onclick="adicionarAoCarrinho('Calabresa', 42.00)">+ Adicionar ao Carrinho</button>
@@ -40,7 +40,7 @@
 
             <div class="pizza-card">
                 <h3>Quatro Queijos</h3>
-                <img src="./assets/pizza quatro queijo.jpg" alt="pizza-quatro-queijo">
+                <img src="./assets/pizza quatro queijo.jpg" alt="pizza-quatro=queijo">
                 <p>Muçarela, catupiry, provolone e gorgonzola.</p>
                 <div class="preco">R$ 48,00</div>
                 <button onclick="adicionarAoCarrinho('Quatro Queijos', 48.00)">+ Adicionar ao Carrinho</button>
@@ -79,13 +79,14 @@
                     <label for="pagamento">Forma de Pagamento:</label>
                     <select id="pagamento" required>
                         <option value="Cartão de Crédito (na entrega)">Cartão de Crédito (na entrega)</option>
-                        <option value="Cartão de Debito (na entrega)">Cartão de Debito (na entrega)</option>
                         <option value="Pix">Pix (enviar comprovante)</option>
                         <option value="Dinheiro">Dinheiro</option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn-enviar">🚀 Enviar Pedido</button>
+                <button type="submit" class="btn-enviar">🚀 Enviar Pedido direto para a Cozinha</button>
+                
+                <button type="button" class="btn-limpar" onclick="limparDadosFormulario()">🗑️ Limpar Meus Dados Salvos</button>
             </form>
         </section>
 
