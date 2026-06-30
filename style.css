@@ -116,6 +116,28 @@ header {
     margin-bottom: 15px;
 }
 
+/* NOVO: Estilos da Seção de Rastreamento */
+.status-container {
+    margin-top: 15px;
+}
+
+.status-etapa {
+    padding: 10px;
+    margin-bottom: 5px;
+    background-color: #eee;
+    color: #999;
+    border-radius: 4px;
+    border-left: 5px solid #ccc;
+}
+
+/* Etapa que estiver ativa no momento muda para Verde */
+.status-etapa.atual {
+    background-color: #e8f8f0;
+    color: #27ae60;
+    border-left: 5px solid #2ecc71;
+    font-weight: bold;
+}
+
 .campo label {
     display: block;
     margin-bottom: 5px;

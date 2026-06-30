@@ -1,20 +1,20 @@
+// CONFIGURAÇÃO: Substitua a URL abaixo pelo endereço do seu servidor local ou na nuvem
+const URL_SERVIDOR = "http://localhost:3000/novo-pedido"; 
+
 let carrinho = [];
 
 // Executa assim que a página abre no navegador
 window.onload = function() {
-    // Se o cliente já comprou antes, recupera e preenche o Nome e Endereço automaticamente
     if (localStorage.getItem('pizzaria_nome')) {
         document.getElementById('nome').value = localStorage.getItem('pizzaria_nome');
         document.getElementById('endereco').value = localStorage.getItem('pizzaria_endereco');
     }
     
-    // Se existir histórico de pedidos, exibe o botão "Pedir Novamente"
     if (localStorage.getItem('pizzaria_ultimo_pedido')) {
         document.getElementById('btn-repetir-container').style.display = 'block';
     }
 };
 
-// Adiciona um item ao carrinho
 function adicionarAoCarrinho(nome, preco) {
     const itemExistente = carrinho.find(item => item.nome === nome);
     
@@ -27,13 +27,11 @@ function adicionarAoCarrinho(nome, preco) {
     atualizarCarrinho();
 }
 
-// NOVO: Remove o item inteiramente do carrinho de uma só vez
 function removerDoCarrinho(nome) {
     carrinho = carrinho.filter(item => item.nome !== nome);
     atualizarCarrinho();
 }
 
-// Atualiza a tela com as informações do carrinho
 function atualizarCarrinho() {
     const container = document.getElementById('cart-items');
     const subtotalDiv = document.getElementById('subtotal-div');
@@ -53,7 +51,6 @@ function atualizarCarrinho() {
 
     carrinho.forEach(item => {
         subtotal += item.preco * item.qtd;
-        // Adicionado o botão "Remover" dinamicamente ao lado de cada item
         container.innerHTML += `
             <div class="item-carrinho">
                 <strong>${item.qtd}x ${item.nome}</strong> - R$ ${(item.preco * item.qtd).toFixed(2)}
@@ -62,7 +59,6 @@ function atualizarCarrinho() {
         `;
     });
 
-    // SISTEMA DE PROMOÇÃO: Se passar de 80 reais ganha 10% de desconto
     let total = subtotal;
     if (subtotal >= 80) {
         total = subtotal * 0.9;
@@ -75,7 +71,6 @@ function atualizarCarrinho() {
     totalDiv.innerText = `Total: R$ ${total.toFixed(2)}`;
 }
 
-// Copia os itens do último pedido de volta ao carrinho
 function carregarUltimoPedido() {
     const ultimoPedido = JSON.parse(localStorage.getItem('pizzaria_ultimo_pedido'));
     if (ultimoPedido) {
@@ -85,25 +80,48 @@ function carregarUltimoPedido() {
     }
 }
 
-// NOVO: Limpa os inputs do formulário e deleta os registros do localStorage
 function limparDadosFormulario() {
-    // Limpa o texto visível das caixas de entrada
     document.getElementById('nome').value = '';
     document.getElementById('endereco').value = '';
     document.getElementById('pagamento').selectedIndex = 0;
 
-    // Apaga as chaves salvas na memória do navegador
     localStorage.removeItem('pizzaria_nome');
     localStorage.removeItem('pizzaria_endereco');
     localStorage.removeItem('pizzaria_ultimo_pedido');
 
-    // Esconde o botão "Pedir Novamente" do topo da tela
     document.getElementById('btn-repetir-container').style.display = 'none';
+    document.getElementById('secao-rastreamento').style.display = 'none';
 
     alert("Seus dados e histórico de pedidos foram apagados com sucesso!");
 }
 
-// Envia os dados sem interferência humana diretamente para a API/Servidor backend
+// NOVO: Simulação de Rastreamento em Tempo Real
+// Na vida real, o seu servidor backend enviará atualizações via WebSockets ou Long Polling
+function iniciarRastreamento(numeroDoPedido) {
+    document.getElementById('secao-rastreamento').style.display = 'block';
+    document.getElementById('numero-pedido-tela').innerText = "#" + numeroDoPedido;
+    
+    // Rola a página automaticamente para o painel de rastreamento
+    document.getElementById('secao-rastreamento').scrollIntoView({ behavior: 'smooth' });
+
+    // Exemplo didático de mudança de status automática temporizada
+    setTimeout(() => {
+        document.getElementById('status-1').classList.remove('atual');
+        document.getElementById('status-2').classList.add('atual');
+    }, 5000); // Muda para a etapa 2 após 5 segundos
+
+    setTimeout(() => {
+        document.getElementById('status-2').classList.remove('atual');
+        document.getElementById('status-3').classList.add('atual');
+    }, 10000); // Muda para a etapa 3 após 10 segundos
+
+    setTimeout(() => {
+        document.getElementById('status-3').classList.remove('atual');
+        document.getElementById('status-4').classList.add('atual');
+    }, 15000); // Muda para a etapa 4 após 15 segundos
+}
+
+// Modificado para receber o número gerado pelo Backend
 function enviarPedido(event) {
     event.preventDefault(); 
 
@@ -123,15 +141,12 @@ function enviarPedido(event) {
         itens: carrinho
     };
 
-    // Salva os dados atuais para permitir o "Pedir Novamente" na próxima visita
     localStorage.setItem('pizzaria_nome', nome);
     localStorage.setItem('pizzaria_endereco', endereco);
     localStorage.setItem('pizzaria_ultimo_pedido', JSON.stringify(carrinho));
-
-    // Exibe o botão de repetir pedido imediatamente na tela para compras futuras
     document.getElementById('btn-repetir-container').style.display = 'block';
 
-    // Dispara o pedido de forma invisível para o seu backend Node.js
+    // Envia o pedido para o servidor Node.js
     fetch(URL_SERVIDOR, {
         method: 'POST',
         headers: {
@@ -140,16 +155,28 @@ function enviarPedido(event) {
         body: JSON.stringify(dadosPedido)
     })
     .then(resposta => {
-        if (resposta.ok) {
-            alert("🚀 Pedido enviado com sucesso! Ele foi encaminhado direto para a impressão no balcão da cozinha.");
-            carrinho = []; // Limpa o carrinho atual após o sucesso
-            atualizarCarrinho();
-        } else {
-            alert("Ocorreu um erro no servidor ao processar o seu pedido.");
+        if (!resposta.ok) {
+            throw new Error("Erro no servidor");
         }
+        return resposta.json(); // Transforma a resposta vinda do servidor em objeto JS
+    })
+    .then(dadosRecebidos => {
+        // Supondo que seu servidor backend responda algo como: { sucesso: true, idPedido: 1042 }
+        alert("🚀 Pedido enviado e impresso com sucesso!");
+        
+        // Ativa a tela de rastreamento com o número retornado pelo servidor
+        iniciarRastreamento(dadosRecebidos.idPedido || Math.floor(Math.random() * 2000)); 
+        
+        carrinho = []; 
+        atualizarCarrinho();
     })
     .catch(erro => {
         console.error("Erro de conexão:", erro);
-        alert("Não foi possível conectar ao sistema da cozinha. Verifique se o seu servidor Node.js está rodando.");
+        // SIMULAÇÃO APENAS PARA TESTE LOCAL: Se o servidor não estiver ligado, 
+        // ele vai rodar o rastreamento com um número aleatório para você ver funcionando.
+        alert("Modo de teste: Servidor não detectado, mas gerando código simulado.");
+        iniciarRastreamento(Math.floor(Math.random() * 2000));
+        carrinho = [];
+        atualizarCarrinho();
     });
 }
